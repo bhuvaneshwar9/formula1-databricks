@@ -493,64 +493,6 @@ def build_html(
       padding: 1.5rem 2rem 3rem;
     }}
 
-    /* ── Pipeline overview strip ── */
-    .pipeline-strip {{
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr;
-      gap: 0;
-      margin: 1.5rem 0 2rem;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }}
-
-    .pipeline-card {{
-      padding: 1.2rem 1.5rem;
-      position: relative;
-    }}
-
-    .pipeline-card.bronze {{ border-top: 3px solid var(--bronze); }}
-    .pipeline-card.silver {{ border-top: 3px solid var(--silver); }}
-    .pipeline-card.gold   {{ border-top: 3px solid var(--gold);   }}
-
-    .pipeline-arrow {{
-      display: flex; align-items: center; justify-content: center;
-      color: var(--red); font-size: 1.4rem;
-      background: var(--bg3);
-      padding: 0 0.5rem;
-    }}
-
-    .pipeline-label {{
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }}
-
-    .pipeline-card.bronze .pipeline-label {{ color: var(--bronze); }}
-    .pipeline-card.silver .pipeline-label {{ color: var(--silver); }}
-    .pipeline-card.gold   .pipeline-label {{ color: var(--gold);   }}
-
-    .pipeline-title {{
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }}
-
-    .pipeline-items {{
-      list-style: none;
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.8;
-      font-family: var(--mono);
-    }}
-
-    .pipeline-items li::before {{ content: '› '; color: var(--red); }}
-
     /* ── Section header ── */
     .section-header {{
       display: flex; align-items: baseline; gap: 1rem;
@@ -583,8 +525,6 @@ def build_html(
 
     @media (max-width: 900px) {{
       .two-col {{ grid-template-columns: 1fr; }}
-      .pipeline-strip {{ grid-template-columns: 1fr; }}
-      .pipeline-arrow {{ display: none; }}
     }}
 
     /* ── Cards ── */
@@ -609,18 +549,6 @@ def build_html(
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text);
-    }}
-
-    .card-badge {{
-      margin-left: auto;
-      background: rgba(232,0,45,0.1);
-      border: 1px solid rgba(232,0,45,0.25);
-      color: var(--red);
-      border-radius: 4px;
-      padding: 0.1rem 0.5rem;
-      font-size: 0.65rem;
-      font-family: var(--mono);
-      font-weight: 600;
     }}
 
     /* ── Tables ── */
@@ -837,9 +765,6 @@ def build_html(
     <div class="logo-icon">F1</div>
     F1 Data Pipeline
   </div>
-  <div class="badge">Azure Databricks</div>
-  <div class="badge">Delta Lake</div>
-  <div class="badge">PySpark</div>
   <div class="topbar-right">
     <div class="badge">{SEASON} Season</div>
     <div class="badge" style="color:var(--muted); font-size:0.65rem;">
@@ -853,51 +778,6 @@ def build_html(
 </nav>
 
 <div class="container">
-
-  <!-- Pipeline architecture strip -->
-  <div class="pipeline-strip">
-    <div class="pipeline-card bronze">
-      <div class="pipeline-label">Bronze Layer</div>
-      <div class="pipeline-title">Raw Ingestion</div>
-      <ul class="pipeline-items">
-        <li>circuits.csv</li>
-        <li>races.csv</li>
-        <li>drivers.json</li>
-        <li>constructors.json</li>
-        <li>results.json (incremental)</li>
-        <li>pit_stops.json</li>
-        <li>lap_times/ (folder)</li>
-        <li>qualifying/ (folder)</li>
-      </ul>
-    </div>
-    <div class="pipeline-arrow">▶</div>
-    <div class="pipeline-card silver">
-      <div class="pipeline-label">Silver Layer</div>
-      <div class="pipeline-title">Cleansed &amp; Joined</div>
-      <ul class="pipeline-items">
-        <li>race_results (denorm.)</li>
-        <li>driver_name concat</li>
-        <li>snake_case renaming</li>
-        <li>ingestion_date audit</li>
-        <li>replaceWhere incremental</li>
-        <li>Schema enforcement</li>
-        <li>Duplicate deduplication</li>
-      </ul>
-    </div>
-    <div class="pipeline-arrow">▶</div>
-    <div class="pipeline-card gold">
-      <div class="pipeline-label">Gold Layer</div>
-      <div class="pipeline-title">Aggregated Insights</div>
-      <ul class="pipeline-items">
-        <li>driver_standings</li>
-        <li>constructor_standings</li>
-        <li>rank() window functions</li>
-        <li>Delta MERGE upserts</li>
-        <li>Partitioned by race_year</li>
-        <li>Analysis notebooks (SQL)</li>
-      </ul>
-    </div>
-  </div>
 
   <!-- Fastest Lap Insight -->
   <div class="section-header">
@@ -934,7 +814,6 @@ def build_html(
     <div class="card">
       <div class="card-header">
         <span class="card-title">Driver Standings</span>
-        <span class="card-badge">f1_gold.driver_standings</span>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -953,7 +832,6 @@ def build_html(
     <div class="card">
       <div class="card-header">
         <span class="card-title">Constructor Standings</span>
-        <span class="card-badge">f1_gold.constructor_standings</span>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -978,7 +856,6 @@ def build_html(
   <div class="card" style="margin-bottom:1.5rem;">
     <div class="card-header">
       <span class="card-title">{last_race_name}</span>
-      <span class="card-badge">f1_silver.race_results</span>
     </div>
     <div class="tbl-wrap">
       <table>
@@ -1002,7 +879,6 @@ def build_html(
   <div class="card" style="margin-bottom:1.5rem;">
     <div class="card-header">
       <span class="card-title">Top 10 by Average Points Per Race</span>
-      <span class="card-badge">analysis/1_find_dominant_drivers</span>
     </div>
     <div class="tbl-wrap">
       <table>
@@ -1023,12 +899,9 @@ def build_html(
 <footer class="footer">
   Data sourced from the&nbsp;<a href="https://ergast.com/mrd/" target="_blank">Ergast Developer API</a>
   &nbsp;·&nbsp;
-  Pipeline architecture mirrors the Udemy course
-  "Azure Databricks &amp; Spark For Data Engineers (PySpark / SQL)"
-  &nbsp;·&nbsp;
   Auto-refreshes every 90 seconds
   &nbsp;·&nbsp;
-  <a href="https://github.com" target="_blank">GitHub</a>
+  <a href="https://github.com/sai-637/formula1-databricks" target="_blank">GitHub</a>
 </footer>
 
 </body>
